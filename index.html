@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>माझी पहिली मराठी कार्यपुस्तिका | QR Audio Workbook</title>
+<meta name="description" content="नर्सरी (वय २.५ ते ३.५) मुलांसाठी QR ऑडिओसह मराठी कार्यपुस्तिका. डिजिटल प्रिंटेबल PDF, फक्त ₹६९.">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap");
+:root{
+  --cream:#FFF9E8; --sun:#FFD54F; --teal:#00897B; --coral:#FF7043;
+  --ink:#263238; --white:#FFFFFF; --sky:#D9F2FF; --pink:#FFE1EC; --mint:#DFF7EC; --lilac:#EBE4FF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:"Noto Sans Devanagari",system-ui,sans-serif;line-height:1.65;
+  background:linear-gradient(180deg,#CDEEFF 0%,#EAF8FF 22%,var(--cream) 60%,#FFF3D6 100%);min-height:100vh}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--teal)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+section{padding:40px 0}
+h1,h2,h3{line-height:1.3;margin:0 0 10px}
+h1{font-size:clamp(28px,5.2vw,50px);font-weight:800;color:#B71C1C}
+h2{font-size:clamp(22px,4vw,34px);font-weight:800;text-align:center;color:var(--ink)}
+.sub{text-align:center;color:#455A64;margin:0 auto 26px;max-width:660px}
+.topbar{background:var(--teal);color:#fff;text-align:center;font-weight:700;padding:8px 12px;font-size:14px}
+.badge{display:inline-block;background:var(--sun);color:var(--ink);border-radius:999px;padding:6px 16px;font-weight:700;font-size:14px;box-shadow:0 3px 0 #E0B53A}
+.btn{display:inline-block;background:var(--coral);color:#fff;text-decoration:none;font-weight:800;font-size:19px;
+  padding:16px 28px;border-radius:18px;box-shadow:0 6px 0 #D84315;border:0;cursor:pointer;text-align:center;transition:transform .08s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #D84315}
+.btn-block{display:block;width:100%}
+.box{background:var(--white);border-radius:26px;padding:24px;box-shadow:0 8px 22px rgba(38,50,56,.10);border:3px solid #fff}
+.tile{border-radius:22px;padding:20px;text-align:center;font-weight:700;font-size:17px;box-shadow:0 5px 14px rgba(38,50,56,.08)}
+.t-sun{background:#FFF0B3}.t-sky{background:var(--sky)}.t-pink{background:var(--pink)}.t-mint{background:var(--mint)}.t-lilac{background:var(--lilac)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.emoji{font-size:40px;display:block;margin-bottom:6px}
+.muted{color:#607D8B;font-size:14px}
+.price{font-size:44px;font-weight:800;color:var(--coral);line-height:1.1}
+
+/* HERO */
+.hero{display:grid;gap:26px;align-items:center;padding-top:26px}
+@media(min-width:860px){.hero{grid-template-columns:1.05fr .95fr;gap:40px}}
+.hero-copy .badge{margin-bottom:12px}
+.hero-copy p.lead{font-size:18px;color:#37474F}
+.hero-art{position:relative;background:#fff;border-radius:32px;padding:14px;box-shadow:0 14px 30px rgba(38,50,56,.16);border:4px dashed var(--sun)}
+.hero-art img{border-radius:22px;width:100%}
+.float{position:absolute;background:var(--coral);color:#fff;font-weight:800;border-radius:16px;padding:8px 12px;font-size:14px;box-shadow:0 4px 0 #D84315}
+.float.a{top:-14px;left:-10px;transform:rotate(-6deg);background:var(--teal);box-shadow:0 4px 0 #00574E}
+.float.b{bottom:18px;right:-10px;transform:rotate(5deg)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.chip{background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;box-shadow:0 3px 8px rgba(0,0,0,.06)}
+.price-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0}
+.small{font-size:14px;color:#546E7A}
+
+/* AUDIO */
+.audio{display:grid;gap:18px;align-items:center}
+@media(min-width:800px){.audio{grid-template-columns:.8fr 1.2fr}}
+.letter{font-size:130px;font-weight:800;color:var(--teal);text-align:center;line-height:1;background:#E0F5F1;border-radius:24px;padding:12px 0}
+.player{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.player button{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:12px 18px;font:700 16px "Noto Sans Devanagari",sans-serif;cursor:pointer;box-shadow:0 4px 0 #00574E}
+.player button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.player button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+/* STEPS */
+.step{position:relative;padding-top:24px}
+.num{position:absolute;top:-14px;left:14px;width:36px;height:36px;border-radius:50%;background:var(--coral);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #D84315}
+
+/* GALLERY */
+.gallery{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:860px){.gallery{grid-template-columns:repeat(4,1fr)}}
+.gallery figure{margin:0;background:#fff;border-radius:20px;padding:8px;cursor:zoom-in;box-shadow:0 5px 14px rgba(0,0,0,.08);border:3px solid #fff}
+.gallery img{width:100%;border-radius:14px;aspect-ratio:1/1.41;object-fit:cover;object-position:top;background:#f4f4f4}
+.gallery figcaption{font-size:14px;text-align:center;padding:8px 2px 2px;font-weight:700}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
+.lightbox.open{display:flex}
+.lightbox img{max-height:92vh;max-width:100%;border-radius:14px}
+.lightbox button{position:absolute;top:14px;right:14px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:22px;cursor:pointer}
+
+/* CONTENTS */
+.toc{list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.toc li{border-radius:20px;padding:16px 18px;font-weight:700;display:flex;gap:12px;align-items:center}
+.toc .n{background:#fff;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;flex:0 0 38px;color:var(--ink)}
+
+/* BUY */
+.buy{max-width:560px;margin:0 auto;text-align:center}
+.checklist{list-style:none;padding:0;margin:16px 0;text-align:left}
+.checklist li{padding:9px 4px;border-bottom:1px dashed #D7CCC8}
+.checklist li::before{content:"★ ";color:var(--coral);font-weight:800}
+
+/* FAQ */
+details{background:#fff;border-radius:18px;padding:14px 18px;margin-bottom:10px;box-shadow:0 3px 8px rgba(0,0,0,.05)}
+summary{font-weight:700;cursor:pointer}
+details p{margin:8px 0 0;color:#455A64}
+
+/* STICKY */
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -6px 18px rgba(0,0,0,.14);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;z-index:40;border-top:3px solid var(--sun)}
+.sticky .btn{font-size:16px;padding:12px 16px;box-shadow:0 4px 0 #D84315;white-space:nowrap}
+body.has-sticky{padding-bottom:84px}
+@media(min-width:860px){.sticky{display:none}body.has-sticky{padding-bottom:0}}
+
+/* POLICY PAGES */
+.policy{background:#fff;border-radius:26px;padding:26px 24px;margin:26px auto;max-width:820px;box-shadow:0 8px 22px rgba(38,50,56,.1)}
+.policy h2{text-align:left;font-size:22px;margin-top:22px;color:var(--teal)}
+.policy p,.policy li{color:#37474F}
+.policy .updated{color:#78909C;font-size:14px}
+.callout{background:#FFF3D6;border-radius:16px;padding:14px 16px;margin:14px 0;border-left:6px solid var(--coral)}
+
+footer{background:var(--ink);color:#ECEFF1;padding:30px 0;margin-top:30px;font-size:15px}
+footer a{color:var(--sun)}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0}
+
+</style>
+</head>
+<body class="has-sticky">
+
+<div class="topbar">🎧 QR ऑडिओसह मराठी कार्यपुस्तिका · डिजिटल PDF · फक्त ₹६९</div>
+
+<!-- CONFIG: edit here only -->
+<script>
+  const CONFIG = {
+    RAZORPAY_PAYMENT_URL: "https://rzp.io/rzp/cw7JREtT",
+    META_PIXEL_ID: "REPLACE_WITH_PIXEL_ID",
+    CONTENT_ID: "marathi-nursery-workbook-001",
+    PRICE_INR: 69
+  };
+</script>
+
+<!-- HERO -->
+<section style="padding-top:18px">
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <span class="badge">QR Audio Learning Workbook</span>
+      <h1 style="margin-top:12px">अक्षरे पाहा, योग्य उच्चार ऐका आणि लिहायला शिका!</h1>
+      <p class="lead">वय २.५ ते ३.५ वर्षांच्या चिमुकल्यांसाठी — QR कोड, योग्य मराठी उच्चार, रंगीत चित्रे आणि मजेदार लेखन सराव.</p>
+      <div class="chips">
+        <span class="chip">🎧 QR Audio</span>
+        <span class="chip">✏️ Writing Practice</span>
+        <span class="chip">🎨 Colouring</span>
+      </div>
+      <div class="price-row">
+        <div class="price">फक्त ₹६९</div>
+        <span class="small">Digital Printable PDF · A4 Size</span>
+      </div>
+      <p class="small">हे छापील पुस्तक नाही, तर घरी प्रिंट करता येणारी डिजिटल PDF आहे.</p>
+      <a class="btn buy-cta" href="#" data-cta="hero">₹६९ मध्ये PDF मिळवा</a>
+      <p class="small" style="margin-top:10px">🔒 सुरक्षित ऑनलाइन पेमेंट (Razorpay)</p>
+    </div>
+    <div class="hero-art">
+      <span class="float a">पाहा • ऐका • बोला</span>
+      <img src="assets/images/cover.jpg" alt="माझी पहिली मराठी कार्यपुस्तिका मुखपृष्ठ — मुलगा आणि मुलगी अक्षरे गिरवत आहेत" width="1056" height="1493" fetchpriority="high">
+      <span class="float b">QR कोड स्कॅन करा!</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- WHAT'S INSIDE -->
+<section>
+  <div class="wrap">
+    <h2>मुलांना काय शिकायला मिळेल?</h2>
+    <p class="sub">प्रत्येक पान मुलाला खेळत-खेळत शिकायला मदत करते.</p>
+    <div class="grid">
+      <div class="tile t-sun"><span class="emoji">🔤</span>अक्षरांची ओळख</div>
+      <div class="tile t-sky"><span class="emoji">👂</span>योग्य उच्चार ऐकणे</div>
+      <div class="tile t-pink"><span class="emoji">✍️</span>रेषा आणि अक्षरे गिरवणे</div>
+      <div class="tile t-mint"><span class="emoji">🎨</span>चित्रे रंगवणे</div>
+      <div class="tile t-lilac"><span class="emoji">🍎</span>फळे, आकार व अंक</div>
+      <div class="tile t-sun"><span class="emoji">🖍️</span>पेन्सिल पकडण्याचा सराव</div>
+    </div>
+  </div>
+</section>
+
+<!-- CHILDREN -->
+<section>
+  <div class="wrap">
+    <h2>मुलांना आवडेल असे शिकणे</h2>
+    <p class="sub">रंगीत पेन्सिलने गिरवा, अक्षरे ओळखा आणि आनंदाने शिका.</p>
+    <div style="max-width:720px;margin:0 auto">
+      <div class="box" style="padding:12px"><img src="assets/images/classroom.webp" alt="वर्गात मुलगा आणि मुलगी मराठी स्वर गिरवत आहेत" style="width:100%;border-radius:18px" loading="lazy"></div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- QR AUDIO DEMO -->
+<section>
+  <div class="wrap">
+    <h2>आता मराठी शिकणे झाले आणखी मजेदार!</h2>
+    <p class="sub">QR कोड स्कॅन करा आणि अक्षरांचे योग्य मराठी उच्चार ऐका.</p>
+    <div class="grid" style="margin-bottom:30px">
+      <div class="box step"><span class="num">1</span><h3>QR कोड स्कॅन करा</h3><p class="muted">पुस्तकातील QR कोड फोनने स्कॅन करा.</p></div>
+      <div class="box step"><span class="num">2</span><h3>योग्य उच्चार ऐका</h3><p class="muted">अक्षराचा योग्य मराठी उच्चार ऐका.</p></div>
+      <div class="box step"><span class="num">3</span><h3>ऐका, बोला आणि लिहा</h3><p class="muted">मुलाला पुन्हा बोलू द्या आणि अक्षर गिरवू द्या.</p></div>
+    </div>
+
+    <div class="box audio">
+      <div>
+        <div class="letter">अ</div>
+        <p style="text-align:center;margin:8px 0 0;font-weight:800;font-size:18px">अ — अननस 🍍</p>
+      </div>
+      <div>
+        <h3>अक्षर “अ” चा उच्चार ऐका</h3>
+        <p class="muted">बटण दाबल्यावरच आवाज सुरू होईल.</p>
+        <audio id="demoAudio" preload="none" src="assets/audio/letter-a.mp3"></audio>
+        <div class="player">
+          <button id="playBtn" type="button">▶ उच्चार ऐका</button>
+          <button id="pauseBtn" type="button" disabled>⏸ थांबवा</button>
+          <button id="replayBtn" type="button">↻ पुन्हा ऐका</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:26px">
+      <a class="btn buy-cta" href="#" data-cta="audio">संपूर्ण Workbook फक्त ₹६९ मध्ये मिळवा</a>
+    </div>
+  </div>
+</section>
+
+<!-- PREVIEW -->
+<section>
+  <div class="wrap">
+    <h2>पुस्तकाची एक छोटीशी झलक!</h2>
+    <p class="sub">प्रत्यक्ष पानांची झलक. फोटोवर टॅप करून मोठे पाहा.</p>
+    <div class="gallery">
+      <figure><img src="assets/images/gallery-page-02.jpg" alt="पान २ उभी रेषा" loading="lazy" width="1056" height="1493"><figcaption>पान २ · उभी रेषा</figcaption></figure>
+      <figure><img src="assets/images/gallery-page-05.jpg" alt="पान ५ अर्धगोल" loading="lazy" width="1056" height="1493"><figcaption>पान ५ · अर्धगोल</figcaption></figure>
+      <figure><img src="assets/images/gallery-page-09.jpg" alt="पान ९ स्वर अ" loading="lazy" width="1056" height="1493"><figcaption>पान ९ · स्वर अ</figcaption></figure>
+      <figure><img src="assets/images/gallery-page-13.jpg" alt="पान १३ स्वर उ" loading="lazy" width="1056" height="1493"><figcaption>पान १३ · स्वर उ</figcaption></figure>
+      <figure><img src="assets/images/gallery-page-22.jpg" alt="पान २२ अंक १" loading="lazy" width="1056" height="1493"><figcaption>पान २२ · अंक १</figcaption></figure>
+      <figure><img src="assets/images/gallery-page-32.jpg" alt="पान ३२ फळे" loading="lazy" width="1056" height="1493"><figcaption>पान ३२ · फळे</figcaption></figure>
+      <figure><img src="assets/images/certificate.jpg" alt="अभिनंदन प्रमाणपत्र" loading="lazy" width="1056" height="1493"><figcaption>अभिनंदन प्रमाणपत्र</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENTS -->
+<section>
+  <div class="wrap">
+    <h2>पुस्तकात काय आहे?</h2>
+    <p class="sub">सहा विभागांमध्ये मुलांचा संपूर्ण सराव</p>
+    <ol class="toc">
+      <li class="t-sun"><span class="n">१</span>ओळख व सराव (Pre-Writing &amp; Warm-up)</li>
+      <li class="t-sky"><span class="n">२</span>मराठी स्वर (अ ते अः)</li>
+      <li class="t-pink"><span class="n">३</span>मूलभूत मराठी व्यंजने (क ते न)</li>
+      <li class="t-mint"><span class="n">४</span>मराठी अंक (१ ते १०)</li>
+      <li class="t-lilac"><span class="n">५</span>रंग, आकार आणि फळे</li>
+      <li class="t-sun"><span class="n">६</span>मजेशीर उपक्रम आणि खेळ</li>
+    </ol>
+  </div>
+</section>
+
+<!-- HOW TO USE -->
+<section>
+  <div class="wrap">
+    <h2>शिकण्याची सोपी पद्धत</h2>
+    <div class="grid" style="margin-top:26px">
+      <div class="box step"><span class="num">1</span><h3>PDF खरेदी करा</h3></div>
+      <div class="box step"><span class="num">2</span><h3>आवश्यक पाने प्रिंट करा</h3></div>
+      <div class="box step"><span class="num">3</span><h3>QR कोड स्कॅन करा</h3></div>
+      <div class="box step"><span class="num">4</span><h3>उच्चार ऐका आणि बोला</h3></div>
+      <div class="box step"><span class="num">5</span><h3>गिरवा, लिहा, रंगवा</h3></div>
+    </div>
+    <p class="muted" style="text-align:center;margin-top:14px">QR ऑडिओसाठी इंटरनेट आणि स्मार्टफोन आवश्यक आहे.</p>
+  </div>
+</section>
+
+<!-- PURCHASE -->
+<section id="buy">
+  <div class="wrap">
+    <div class="box buy">
+      <span class="badge">आजच सुरुवात करा</span>
+      <h2 style="margin:12px 0 8px">माझी पहिली मराठी कार्यपुस्तिका</h2>
+      <ul class="checklist">
+        <li>QR Code-Based Marathi Audio Learning</li>
+        <li>Marathi Pronunciation Practice</li>
+        <li>नर्सरी वयोगट: 2.5–3.5 वर्षे</li>
+        <li>Pre-Writing Activities &amp; Letter Tracing</li>
+        <li>Colouring Activities</li>
+        <li>A4 Printable PDF</li>
+      </ul>
+      <div class="price">फक्त ₹६९</div>
+      <p class="muted">सुरक्षित पेमेंट • डिजिटल PDF</p>
+      <a class="btn buy-cta btn-block" href="#" data-cta="purchase" style="margin-top:12px">आत्ताच PDF खरेदी करा</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap" style="max-width:820px">
+    <h2>वारंवार विचारले जाणारे प्रश्न</h2>
+    <div style="margin-top:22px">
+      <details><summary>हे पुस्तक कोणत्या वयोगटासाठी आहे?</summary><p>नर्सरी गटातील, वय वर्षे २.५ ते ३.५ मधील मुलांसाठी.</p></details>
+      <details><summary>हे छापील पुस्तक आहे की डिजिटल PDF?</summary><p>डिजिटल प्रिंटेबल PDF आहे. पेमेंटनंतर तुम्ही ते डाउनलोड करून घरी प्रिंट करू शकता.</p></details>
+      <details><summary>QR कोड कसा स्कॅन करायचा?</summary><p>स्मार्टफोनच्या कॅमेऱ्याने QR कोड स्कॅन करा आणि दिसणाऱ्या लिंकवर टॅप करा.</p></details>
+      <details><summary>उच्चार ऐकण्यासाठी इंटरनेट आवश्यक आहे का?</summary><p>होय, QR ऑडिओसाठी इंटरनेट आवश्यक आहे.</p></details>
+      <details><summary>पेमेंट केल्यानंतर PDF कशी मिळेल?</summary><p>पेमेंट यशस्वी झाल्यावर डाउनलोड लिंक मिळेल. तपशील <a href="delivery-policy.html">Digital Delivery Policy</a> मध्ये आहे.</p></details>
+      <details><summary>पैसे परत मिळतील का?</summary><p>डिजिटल उत्पादन असल्याने साधारणपणे परतावा दिला जात नाही. तपशील <a href="refund-policy.html">Refund Policy</a> मध्ये आहे.</p></details>
+      <details><summary>संपर्क कसा करावा?</summary><p>ईमेल: <a href="mailto:3.dost.002085@gmail.com">3.dost.002085@gmail.com</a></p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Seller:</b> Nillessh Tembhurne</div>
+    <div><b>Support:</b> <a href="mailto:3.dost.002085@gmail.com">3.dost.002085@gmail.com</a></div>
+    <div class="links">
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="refund-policy.html">Refund &amp; Cancellation Policy</a>
+      <a href="delivery-policy.html">Digital Product Delivery Policy</a>
+    </div>
+    <div>🔒 Secure payment via Razorpay · © 2026 Nillessh Tembhurne. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="sticky" role="region" aria-label="खरेदी">
+  <div><div style="font-weight:700;font-size:14px">QR Audio Workbook</div><div style="font-weight:800;color:var(--coral);font-size:20px">₹६९</div></div>
+  <a class="btn buy-cta" href="#" data-cta="sticky">आत्ताच खरेदी करा</a>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button id="closeBox" aria-label="बंद करा">×</button>
+  <img id="lightboxImg" alt="">
+</div>
+
+<script>
+  // Every buy button uses CONFIG.RAZORPAY_PAYMENT_URL
+  document.querySelectorAll('.buy-cta').forEach(a => {
+    a.href = CONFIG.RAZORPAY_PAYMENT_URL;
+    a.target = "_blank"; a.rel = "noopener";
+    a.addEventListener('click', () => track('InitiateCheckout', {value: CONFIG.PRICE_INR, currency:'INR', content_ids:[CONFIG.CONTENT_ID], content_type:'product'}));
+  });
+
+  // Audio: plays only on tap
+  const audio = document.getElementById('demoAudio');
+  const playBtn = document.getElementById('playBtn'), pauseBtn = document.getElementById('pauseBtn'), replayBtn = document.getElementById('replayBtn');
+  playBtn.addEventListener('click', () => {
+    audio.currentTime = 0;
+    audio.play().then(() => { pauseBtn.disabled = false; track('AudioDemoPlayed', {content_name:'अ - अननस'}); })
+      .catch(() => { playBtn.textContent = 'आवाज लोड झाला नाही, पुन्हा प्रयत्न करा'; });
+  });
+  pauseBtn.addEventListener('click', () => audio.pause());
+  replayBtn.addEventListener('click', () => { audio.currentTime = 0; audio.play().catch(() => {}); });
+  audio.addEventListener('pause', () => pauseBtn.disabled = true);
+  audio.addEventListener('ended', () => pauseBtn.disabled = true);
+
+  // Lightbox
+  const box = document.getElementById('lightbox'), boxImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('.gallery figure').forEach(f => f.addEventListener('click', () => {
+    boxImg.src = f.querySelector('img').src; boxImg.alt = f.querySelector('img').alt; box.classList.add('open');
+  }));
+  document.getElementById('closeBox').addEventListener('click', () => box.classList.remove('open'));
+  box.addEventListener('click', e => { if (e.target === box) box.classList.remove('open'); });
+
+  // Meta Pixel: loads only with a real Pixel ID
+  function track(name, params){ if (typeof fbq === 'function') fbq('track', name, params || {}); }
+  if (CONFIG.META_PIXEL_ID && !CONFIG.META_PIXEL_ID.startsWith('REPLACE')) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', CONFIG.META_PIXEL_ID); fbq('track', 'PageView');
+  }
+</script>
+</body>
+</html>
