@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="mr">
 <head>
+<link rel="icon" href="data:,">
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -458,7 +459,8 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0}
   const SERVER_EVENTS = ['InitiateCheckout', 'AudioDemoPlayed'];
   function track(name, params){
     const eventId = newEventId();
-    if (typeof fbq === 'function') fbq('track', name, params || {}, {eventID: eventId});
+    const STANDARD = ['PageView','ViewContent','AddToCart','InitiateCheckout','Purchase','Lead'];
+    if (typeof fbq === 'function') fbq(STANDARD.includes(name) ? 'track' : 'trackCustom', name, params || {}, {eventID: eventId});
     if (SERVER_EVENTS.includes(name) && CONFIG.CAPI_WORKER_URL && !CONFIG.CAPI_WORKER_URL.startsWith('REPLACE')) {
       fetch(CONFIG.CAPI_WORKER_URL, {
         method: 'POST',
