@@ -215,6 +215,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0}
     RAZORPAY_PAYMENT_URL: "https://rzp.io/rzp/cw7JREtT",
     META_PIXEL_ID: "REPLACE_WITH_PIXEL_ID",
     CONTENT_ID: "marathi-nursery-workbook-001",
+    CAPI_WORKER_URL: "https://capi-marathi-book.3-dost-002085.workers.dev/",
     PRICE_INR: 69
   };
 </script>
@@ -451,7 +452,28 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0}
   box.addEventListener('click', e => { if (e.target === box) box.classList.remove('open'); });
 
   // Meta Pixel: loads only with a real Pixel ID
-  function track(name, params){ if (typeof fbq === 'function') fbq('track', name, params || {}); }
+  function getCookie(n){ const m = document.cookie.match(new RegExp('(^| )' + n + '=([^;]+)')); return m ? m[2] : undefined; }
+  function newEventId(){ return 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10); }
+  // Events sent to both browser Pixel and server (CAPI). Other events stay browser-only.
+  const SERVER_EVENTS = ['InitiateCheckout', 'AudioDemoPlayed'];
+  function track(name, params){
+    const eventId = newEventId();
+    if (typeof fbq === 'function') fbq('track', name, params || {}, {eventID: eventId});
+    if (SERVER_EVENTS.includes(name) && CONFIG.CAPI_WORKER_URL && !CONFIG.CAPI_WORKER_URL.startsWith('REPLACE')) {
+      fetch(CONFIG.CAPI_WORKER_URL, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          event_name: name,
+          event_id: eventId,
+          event_source_url: location.href,
+          fbp: getCookie('_fbp'),
+          fbc: getCookie('_fbc'),
+          custom_data: params || {}
+        })
+      }).catch(() => {});
+    }
+  }
   if (CONFIG.META_PIXEL_ID && !CONFIG.META_PIXEL_ID.startsWith('REPLACE')) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', CONFIG.META_PIXEL_ID); fbq('track', 'PageView');
